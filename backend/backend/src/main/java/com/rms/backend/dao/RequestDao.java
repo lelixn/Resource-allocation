@@ -1,10 +1,11 @@
 package com.rms.backend.dao;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.rms.backend.model.Request;
 
 @Repository
 public class RequestDao {
@@ -15,47 +16,29 @@ public class RequestDao {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void create(int userId, String type, String reason) {
+    public void create(int resourceId, String username) {
+        String sql = "INSERT INTO requests(resource_id, username, status) VALUES (?, ?, 'PENDING')";
+        jdbcTemplate.update(sql, resourceId, username);
+    }
 
-        jdbcTemplate.update(
-            "INSERT INTO resource_requests(user_id,resource_type,reason) VALUES (?,?,?)",
-            userId,
-            type,
-            reason
+    public List<Request> getAll() {
+        return jdbcTemplate.query(
+            "SELECT * FROM requests",
+            (rs, rowNum) -> {
+                Request r = new Request();
+                r.setId(rs.getInt("id"));
+                r.setResourceId(rs.getInt("resource_id"));
+                r.setUsername(rs.getString("username"));
+                r.setStatus(rs.getString("status"));
+                return r;
+            }
         );
     }
 
-    public List<Map<String,Object>> getAll() {
-
-        return jdbcTemplate.queryForList(
-            """
-            SELECT r.id,
-                   u.username,
-                   r.resource_type,
-                   r.reason,
-                   r.status,
-                   r.requested_at
-            FROM resource_requests r
-            JOIN users u ON u.id=r.user_id
-            ORDER BY r.requested_at DESC
-            """
-        );
-    }
-
-    public void approve(int id,int adminId){
-
+    public void updateStatus(int id, String status) {
         jdbcTemplate.update(
-            "UPDATE resource_requests SET status='APPROVED',approved_by=? WHERE id=?",
-            adminId,
-            id
-        );
-    }
-
-    public void reject(int id){
-
-        jdbcTemplate.update(
-            "UPDATE resource_requests SET status='REJECTED' WHERE id=?",
-            id
+            "UPDATE requests SET status=? WHERE id=?",
+            status, id
         );
     }
 }

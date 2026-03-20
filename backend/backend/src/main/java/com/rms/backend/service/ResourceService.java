@@ -30,6 +30,11 @@ public class ResourceService {
         resourceDao.delete(id);
     }
     
+    public void updateResource(int id, String name, String type) {
+        resourceDao.update(id, name, type);
+    }
+    
+    
     public Map<String, Integer> getDashboardStats() {
 
         int total = resourceDao.countAll();

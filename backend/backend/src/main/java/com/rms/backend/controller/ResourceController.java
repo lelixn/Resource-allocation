@@ -45,6 +45,22 @@ public class ResourceController {
                 resourceService.getDashboardStats()
         );
     }
+    
+    @PutMapping("/resources/{id}")
+    public Map<String, Object> updateResource(
+            @PathVariable int id,
+            @RequestBody Map<String, String> body) {
+
+        String name = body.get("name");
+        String type = body.get("type");
+
+        resourceService.updateResource(id, name, type);
+
+        return Map.of(
+            "success", true,
+            "message", "Resource updated successfully"
+        );
+    }
 
     @DeleteMapping("/{id}")
     public ApiResponse<String> deleteResource(@PathVariable int id) {

@@ -42,14 +42,17 @@ public class ResourceDao {
         return jdbcTemplate.queryForObject(sql, Integer.class, status);
     }
     
-//    public void updateStatus(int id, String status) {
-//        jdbcTemplate.update("UPDATE resources SET status = ? WHERE id = ?", status, id);
-//    }
+
     public void updateStatus(int id, String status) {
         String sql = "UPDATE resources SET status = ? WHERE id = ?";
         jdbcTemplate.update(sql, status, id);
     }
-
+    
+    public void update(int id, String name, String type) {
+        String sql = "UPDATE resources SET name=?, type=? WHERE id=?";
+        jdbcTemplate.update(sql, name, type, id);
+    }
+    
     public void delete(int id) {
         jdbcTemplate.update("DELETE FROM resources WHERE id = ?", id);
     }
