@@ -19,20 +19,20 @@ public class MyResourcesController {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @GetMapping("/{userId}")
-    public List<Map<String,Object>> getUserResources(@PathVariable int userId){
+    @GetMapping("/{username}")
+    public List<Map<String,Object>> getUserResources(@PathVariable String username){
 
         return jdbcTemplate.queryForList(
         """
         SELECT a.id,
                r.name,
                r.type,
-               a.allocated_at
+               a.allocated_date as allocatedDate
         FROM allocations a
         JOIN resources r ON r.id=a.resource_id
-        WHERE a.user_id=? AND a.returned_at IS NULL
+        WHERE a.username=? AND a.return_date IS NULL
         """,
-        userId);
+        username);
 
     }
 }

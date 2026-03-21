@@ -1,0 +1,6 @@
+﻿id	resource_id	username	status
+3	7	Lelien	ACTIVE
+4	7	asdf	ACTIVE
+5	93	asdf	ACTIVE
+6	9	asdf	ACTIVE
+7	98	asdf	ACTIVE

@@ -14,18 +14,16 @@ public class UserDao {
     }
 
     @SuppressWarnings("deprecation")
-	public User findByUsername(String username) {
+    public User findByUsername(String username) {
         String sql = "SELECT * FROM users WHERE username=?";
         return jdbcTemplate.queryForObject(
-            sql,
-            new Object[]{username},
-            (rs, rowNum) -> new User(
-                rs.getInt("id"),
-                rs.getString("username"),
-                rs.getString("password"),
-                rs.getString("role")
-            )
-        );
+                sql,
+                new Object[] { username },
+                (rs, rowNum) -> new User(
+                        rs.getInt("id"),
+                        rs.getString("username"),
+                        rs.getString("password"),
+                        rs.getString("role")));
     }
 
     public void save(User user) {
@@ -33,8 +31,8 @@ public class UserDao {
         jdbcTemplate.update(sql, user.getUsername(), user.getPassword(), user.getRole());
     }
 
-    public int countAll(){
-    	String sql="SELECT COUNT(*) FROM users";
-    	return jdbcTemplate.queryForObject(sql,Integer.class);
-    	}
+    public int countAll() {
+        String sql = "SELECT COUNT(*) FROM users";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
 }

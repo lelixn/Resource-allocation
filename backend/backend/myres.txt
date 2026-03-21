@@ -1,0 +1,9 @@
+﻿id	name
+7	Laptop
+9	Laptop
+16	Dell Laptop
+17	Dell Laptop
+93	HP monitor
+95	ESP36
+97	MOUSE
+98	LOGITECH KEYBOARD 

@@ -1,0 +1,6 @@
+﻿id
+resource_id
+username
+allocated_date
+return_date
+status

@@ -16,9 +16,9 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void register(String username,String password){
-    	
-    	System.out.println("Register called: " + username);
+    public void register(String username, String password) {
+
+        System.out.println("Register called: " + username);
 
         String hashedPassword = passwordEncoder.encode(password);
 
@@ -43,5 +43,4 @@ public class UserService {
         return userDao.findByUsername(username);
     }
 
-	
 }

@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
-
 @RestController
 @RequestMapping("/api/activity")
 public class ActivityController {
@@ -21,20 +19,19 @@ public class ActivityController {
     }
 
     @GetMapping
-    public List<Map<String,Object>> getActivity() {
+    public List<Map<String, Object>> getActivity() {
 
         return jdbcTemplate.queryForList(
-        """
-        SELECT r.name AS resource,
-               u.username AS user,
-               a.allocated_at,
-               a.returned_at
-        FROM allocations a
-        JOIN resources r ON r.id=a.resource_id
-        JOIN users u ON u.id=a.user_id
-        ORDER BY a.allocated_at DESC
-        """
-        );
+                """
+                        SELECT r.name AS resource,
+                               u.username AS user,
+                               a.allocated_at,
+                               a.returned_at
+                        FROM allocations a
+                        JOIN resources r ON r.id=a.resource_id
+                        JOIN users u ON u.id=a.user_id
+                        ORDER BY a.allocated_at DESC
+                        """);
 
     }
 }
