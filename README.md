@@ -12,7 +12,8 @@ A comprehensive, full-stack enterprise solution designed to streamline the manag
 
 ## ✨ UI Showcase
 
-<img width="1571" height="769" alt="image" src="https://github.com/user-attachments/assets/823ce8a1-7e36-4bcc-bba1-50a07b04ca13" />
+<img width="1571" height="769" alt="Screenshot 2026-03-22 141413" src="https://github.com/user-attachments/assets/6e7d50a9-d3e7-40f4-8a99-1eeac1a031bd" />
+
 
 *Modern, responsive dashboard featuring real-time analytics and intuitive resource tracking.*
 
