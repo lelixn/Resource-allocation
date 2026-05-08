@@ -4,6 +4,8 @@ public class Request {
 
     private int id;
     private int resourceId;
+    private String resourceName;
+    private String resourceType;
     private String username;
     private String status;
 
@@ -21,6 +23,22 @@ public class Request {
 
     public void setResourceId(int resourceId) {
         this.resourceId = resourceId;
+    }
+
+    public String getResourceName() {
+        return resourceName;
+    }
+
+    public void setResourceName(String resourceName) {
+        this.resourceName = resourceName;
+    }
+
+    public String getResourceType() {
+        return resourceType;
+    }
+
+    public void setResourceType(String resourceType) {
+        this.resourceType = resourceType;
     }
 
     public String getUsername() {

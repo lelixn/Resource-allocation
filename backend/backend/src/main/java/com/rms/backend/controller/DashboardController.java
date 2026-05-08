@@ -26,7 +26,7 @@ public class DashboardController {
     public Map<String, Integer> getStats() {
 
         int totalResources = resourceDao.countAll();
-        int allocated = resourceDao.countByStatus("ALLOCATED");
+        int allocated = resourceDao.countActiveAllocations();
         int available = resourceDao.countByStatus("AVAILABLE");
         int totalUsers = userDao.countAll();
 

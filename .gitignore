@@ -1,0 +1,63 @@
+# Compiled output
+**/dist/
+**/tmp/
+**/out-tsc/
+**/bazel-out/
+
+# Node
+**/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Java/Maven
+**/target/
+**/build/
+.mvn/
+**/mvnw
+**/mvnw.cmd
+**/*.class
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+**/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend/backend/build_log.txt
+backend/backend/build_output.txt
+backend/backend/error_log.txt
+backend/backend/full_log.txt
+backend/backend/myout.txt
+backend/backend/myres.txt
+backend/backend/output.txt
+backend/backend/cols.txt
+backend/backend/mvn_version.txt
+
+# DB text files (if they are temporary)
+backend/db_allocations.txt
+backend/db_resources.txt

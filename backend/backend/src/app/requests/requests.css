@@ -1,0 +1,169 @@
+.requests-page {
+  padding: 30px;
+  color: #fff;
+}
+
+/* HEADER */
+.header h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.sub {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  margin-top: 80px;
+  text-align: center;
+  padding: 40px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.empty-state .icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+/* TABLE */
+.table-wrapper {
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.request-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.request-table th,
+.request-table td {
+  padding: 16px;
+  text-align: left;
+}
+
+.request-table th {
+  background: rgba(255,255,255,0.05);
+  color: #aaa;
+}
+
+.request-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: 0.2s;
+}
+
+.request-table tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* USER */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b5cff, #9f7bff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* STATUS */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+}
+
+.approved {
+  background: rgba(40, 167, 69, 0.15);
+  color: #28a745;
+}
+
+.rejected {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff4d4d;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.approve {
+  background: #28a745;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.reject {
+  background: #ff4d4d;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.done {
+  color: #888;
+}
+
+/* BASE BADGE */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  transition: 0.2s ease;
+}
+
+/* PENDING */
+.status-pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* APPROVED */
+.status-approved {
+  background: rgba(40, 167, 69, 0.15);
+  color: #28a745;
+  border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+/* REJECTED */
+.status-rejected {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff4d4d;
+  border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+/* HOVER EFFECT */
+.status-badge:hover {
+  transform: scale(1.05);
+}

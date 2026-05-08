@@ -1,0 +1,55 @@
+.resources-page {
+  padding: 30px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resource-table th {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #333;
+}
+
+.resource-table td {
+  padding: 14px;
+  border-bottom: 1px solid #222;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.available {
+  background: #1b5e20;
+}
+
+.allocated {
+  background: #b71c1c;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #5e17eb;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-right: 10px;
+}

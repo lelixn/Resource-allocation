@@ -40,7 +40,11 @@ public class UserService {
     }
 
     public User getByUsername(String username) {
-        return userDao.findByUsername(username);
+        try {
+            return userDao.findByUsername(username);
+        } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
 }

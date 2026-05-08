@@ -56,6 +56,9 @@ public class ResourceDao {
     public void delete(int id) {
         jdbcTemplate.update("DELETE FROM resources WHERE id = ?", id);
     }
-    
-    
+    public int countActiveAllocations() {
+        String sql = "SELECT COUNT(*) FROM allocations WHERE status = 'ACTIVE'";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
+
 }

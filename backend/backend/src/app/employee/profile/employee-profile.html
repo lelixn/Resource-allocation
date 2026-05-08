@@ -1,0 +1,97 @@
+<div class="profile-page fade-in">
+  <!-- PROFILE HEADER -->
+  <div class="profile-header">
+    <div class="header-content">
+      <div class="avatar-container">
+        <div class="avatar">
+          <img *ngIf="avatarUrl" [src]="avatarUrl">
+          <span *ngIf="!avatarUrl">{{username.charAt(0).toUpperCase()}}</span>
+        </div>
+        <label class="avatar-upload-btn">
+          <span>Edit</span>
+          <input type="file" (change)="uploadAvatar($event)" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="profile-meta">
+        <h2>{{username}}</h2>
+        <div class="meta-badges">
+          <span class="badge badge-primary">Employee</span>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <p class="email">{{email}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- ACCOUNT SECTION -->
+    <div class="profile-section">
+      <div class="section-header">
+        <h3>Account Settings</h3>
+        <button class="btn-ghost" (click)="editMode = !editMode">
+          {{editMode ? 'Cancel' : 'Edit Profile'}}
+        </button>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-group">
+          <label>Username</label>
+          <input class="saas-input" *ngIf="editMode" [(ngModel)]="username">
+          <div class="display-value" *ngIf="!editMode">{{username}}</div>
+        </div>
+
+        <div class="info-group">
+          <label>Email Address</label>
+          <input class="saas-input" type="email" *ngIf="editMode" [(ngModel)]="email">
+          <div class="display-value" *ngIf="!editMode">{{email}}</div>
+        </div>
+      </div>
+
+      <button *ngIf="editMode" class="btn-primary" style="margin-top: 24px;" (click)="saveProfile()">
+        Save Changes
+      </button>
+    </div>
+
+    <div class="sidebar-sections">
+      <!-- SECURITY -->
+      <div class="profile-section">
+        <h3>Security</h3>
+        <p class="section-desc">Manage your password and security settings to keep your account safe.</p>
+        <button class="btn-secondary" (click)="openPasswordModal()">
+          Change Password
+        </button>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="profile-section">
+        <h3>Recent Activity</h3>
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let activity of activities">
+            <div class="act-dot"></div>
+            <span>{{activity}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD MODAL -->
+  <div class="modal fade-in-fast" *ngIf="showPasswordModal">
+    <div class="modal-backdrop" (click)="showPasswordModal=false"></div>
+    <div class="modal-content">
+      <h3>Change Password</h3>
+      <p>Enter a strong new password below.</p>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" class="saas-input" placeholder="••••••••" [(ngModel)]="newPassword">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" (click)="showPasswordModal=false">Cancel</button>
+        <button class="btn-primary" (click)="changePassword()" [disabled]="!newPassword">Update Password</button>
+      </div>
+    </div>
+  </div>
+</div>

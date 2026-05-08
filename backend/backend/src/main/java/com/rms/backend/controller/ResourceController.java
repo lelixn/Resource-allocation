@@ -26,27 +26,24 @@ public class ResourceController {
         return new ApiResponse<>(
                 true,
                 "Resource created successfully",
-                null
-        );
+                null);
     }
-    
-    
+
     @GetMapping
     public List<Resource> getAllResources() {
         return resourceService.getAll();
     }
-    
+
     @GetMapping("/stats")
     public ApiResponse<Map<String, Integer>> getStats() {
 
         return new ApiResponse<>(
                 true,
                 "Dashboard stats fetched",
-                resourceService.getDashboardStats()
-        );
+                resourceService.getDashboardStats());
     }
-    
-    @PutMapping("/resources/{id}")
+
+    @PutMapping("/{id}")
     public Map<String, Object> updateResource(
             @PathVariable int id,
             @RequestBody Map<String, String> body) {
@@ -57,9 +54,8 @@ public class ResourceController {
         resourceService.updateResource(id, name, type);
 
         return Map.of(
-            "success", true,
-            "message", "Resource updated successfully"
-        );
+                "success", true,
+                "message", "Resource updated successfully");
     }
 
     @DeleteMapping("/{id}")
@@ -70,7 +66,16 @@ public class ResourceController {
         return new ApiResponse<>(
                 true,
                 "Resource deleted successfully",
-                null
-        );
+                null);
+    }
+
+    @PatchMapping("/{id}/status")
+    public ApiResponse<String> updateStatus(@PathVariable int id, @RequestBody Map<String, String> body) {
+        String status = body.get("status");
+        if ("DEACTIVATED".equalsIgnoreCase(status)) {
+            status = "NOT_AVAILABLE";
+        }
+        resourceService.updateStatus(id, status);
+        return new ApiResponse<>(true, "Status updated successfully", null);
     }
 }

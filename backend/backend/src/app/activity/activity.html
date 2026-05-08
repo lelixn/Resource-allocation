@@ -1,0 +1,56 @@
+<div class="activity-page fade-in">
+  <div class="page-header">
+    <div class="header-content">
+      <h2>System Activity</h2>
+      <p>Real-time audit log of all resource allocations and returns.</p>
+    </div>
+  </div>
+
+  <div class="timeline-container">
+    
+    <div *ngIf="activities.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      </div>
+      <h3>No Activity Yet</h3>
+      <p>System actions will appear here once users begin requesting resources.</p>
+    </div>
+
+    <div class="timeline" *ngIf="activities.length > 0">
+      
+      <div class="timeline-item" *ngFor="let act of activities">
+        
+        <!-- Timeline Line & Node -->
+        <div class="timeline-marker">
+          <div class="timeline-dot" [ngClass]="'dot-' + act.icon">
+            <svg *ngIf="act.icon === 'success'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg *ngIf="act.icon === 'danger'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg *ngIf="act.icon === 'info' || act.icon === 'neutral'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+
+        <!-- Timeline Content -->
+        <div class="timeline-content">
+          <div class="timeline-card">
+            
+            <div class="card-header">
+              <span class="action-badge" [ngClass]="'badge-' + act.icon">
+                {{ act.action }}
+              </span>
+              <span class="time-label">{{ act.date | date:'medium' }}</span>
+            </div>
+
+            <div class="card-body">
+              <h3><strong>{{ act.user }}</strong>: {{ act.resource }}</h3>
+              <p class="detail-text">{{ act.details }}</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

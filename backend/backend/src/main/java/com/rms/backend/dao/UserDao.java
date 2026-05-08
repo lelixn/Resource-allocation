@@ -13,7 +13,6 @@ public class UserDao {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @SuppressWarnings("deprecation")
     public User findByUsername(String username) {
         String sql = "SELECT * FROM users WHERE username=?";
         return jdbcTemplate.queryForObject(
@@ -23,7 +22,9 @@ public class UserDao {
                         rs.getInt("id"),
                         rs.getString("username"),
                         rs.getString("password"),
-                        rs.getString("role")));
+                        rs.getString("role"),
+                        rs.getString("email"),
+                        rs.getBoolean("email_notifications")));
     }
 
     public void save(User user) {
@@ -34,5 +35,28 @@ public class UserDao {
     public int countAll() {
         String sql = "SELECT COUNT(*) FROM users";
         return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
+
+    public java.util.List<User> findAll() {
+        return jdbcTemplate.query("SELECT * FROM users", (rs, rowNum) -> new User(
+                rs.getInt("id"),
+                rs.getString("username"),
+                null,
+                rs.getString("role"),
+                rs.getString("email"),
+                rs.getBoolean("email_notifications")));
+    }
+
+    public void deleteById(int id) {
+        jdbcTemplate.update("DELETE FROM users WHERE id=?", id);
+    }
+
+    public void updateRole(int id, String role) {
+        jdbcTemplate.update("UPDATE users SET role=? WHERE id=?", role, id);
+    }
+
+    public void updateProfile(int id, String email, boolean emailNotifications) {
+        String sql = "UPDATE users SET email=?, email_notifications=? WHERE id=?";
+        jdbcTemplate.update(sql, email, emailNotifications, id);
     }
 }

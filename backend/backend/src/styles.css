@@ -1,0 +1,410 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top, #0a0a0a, #000);
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Subtle Grain Texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Layout Container */
+.app-container {
+  padding: 60px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth Underline Hover Animation */
+.nav-link {
+  position: relative;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+  margin-right: 30px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  width: 0%;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #111;
+}
+
+/* Cards */
+.saas-card {
+  background: #111;
+  border: 1px solid #1f1f1f;
+  padding: 30px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.saas-card:hover {
+  transform: translateY(-4px);
+  border-color: #333;
+}
+
+/* Inputs */
+input {
+  background: #0f0f0f;
+  border: 1px solid #222;
+  padding: 12px;
+  border-radius: 6px;
+  color: #fff;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Custom Cursor */
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.08s linear;
+  mix-blend-mode: difference;
+}
+
+/* Light Theme Overrides */
+body.light-theme {
+  background: #f4f7fb;
+  color: #1e293b;
+}
+body.light-theme::before {
+  opacity: 0.02;
+}
+
+body.light-theme .admin-layout {
+  background: #f4f7fb;
+}
+
+/* Sidebar & Topbar */
+body.light-theme .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+}
+body.light-theme .topbar {
+  background: rgba(255,255,255,0.9);
+  border-bottom: 1px solid #e2e8f0;
+}
+body.light-theme .logo {
+  color: #1e293b;
+}
+body.light-theme .nav-item {
+  color: #64748b;
+}
+body.light-theme .nav-item:hover,
+body.light-theme .nav-item.active {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+body.light-theme .icon-btn {
+  color: #64748b;
+}
+body.light-theme .icon-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+body.light-theme .search-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+body.light-theme .search-box:focus {
+  background: #ffffff;
+  border-color: #8b5cf6;
+}
+body.light-theme .profile-dropdown:hover {
+  background: #f1f5f9;
+}
+body.light-theme .profile-name {
+  color: #1e293b;
+}
+body.light-theme .profile-dropdown span {
+  color: #1e293b;
+}
+
+/* Cards & Generic Panels */
+body.light-theme .card,
+body.light-theme .saas-card,
+body.light-theme .modal-card,
+body.light-theme .stat-card,
+body.light-theme .chart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+body.light-theme .stat-card:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+/* Dashboard Specifics */
+body.light-theme .dashboard-hero {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(255, 255, 255, 1) 100%);
+  border-color: #e2e8f0;
+}
+body.light-theme .hero-content h2,
+body.light-theme .panel-header h3,
+body.light-theme .stat-data h3 {
+  color: #0f172a;
+}
+body.light-theme .hero-content p,
+body.light-theme .stat-data p {
+  color: #64748b;
+}
+body.light-theme .panel-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+body.light-theme .btn-ghost {
+  color: #8b5cf6;
+}
+body.light-theme .btn-ghost:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+body.light-theme .btn-secondary {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light-theme .btn-secondary:hover {
+  background: #f8fafc;
+}
+
+/* Tables */
+body.light-theme .allocation-table,
+body.light-theme .users-table,
+body.light-theme .activity-table,
+body.light-theme .table {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+body.light-theme .allocation-table th,
+body.light-theme .users-table th,
+body.light-theme .activity-table th,
+body.light-theme th {
+  background: #f8fafc;
+  color: #475569;
+}
+body.light-theme .allocation-table td,
+body.light-theme .users-table td,
+body.light-theme .activity-table td,
+body.light-theme td {
+  color: #1e293b;
+}
+body.light-theme .allocation-table tr,
+body.light-theme .users-table tr,
+body.light-theme .activity-table tr,
+body.light-theme tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+body.light-theme .allocation-table tr:hover,
+body.light-theme .users-table tr:hover,
+body.light-theme .activity-table tr:hover,
+body.light-theme tr:hover {
+  background: #f1f5f9;
+}
+body.light-theme .empty-state {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+body.light-theme .empty-state h3 {
+  color: #0f172a;
+}
+body.light-theme .empty-state p {
+  color: #64748b;
+}
+
+/* Inputs, Textareas */
+body.light-theme input,
+body.light-theme select,
+body.light-theme textarea,
+body.light-theme .modern-input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+body.light-theme input:focus {
+  border-color: #8b5cf6;
+}
+body.light-theme .form-group label {
+  color: #475569;
+}
+
+/* Typography Overrides */
+body.light-theme h1, body.light-theme h2, body.light-theme h3, body.light-theme h4, body.light-theme h5 {
+  color: #0f172a;
+}
+body.light-theme p {
+  color: #334155;
+}
+
+/* Modal specific */
+body.light-theme .modal-header h3 { color: #0f172a; }
+body.light-theme .modal-footer {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+body.light-theme .close-btn {
+  color: #64748b;
+}
+body.light-theme .close-btn:hover {
+  color: #0f172a;
+}
+body.light-theme .slider {
+  background-color: #e5e7eb;
+}
+
+/* Settings Typography specific */
+body.light-theme .card-title h3,
+body.light-theme .pref-text h4,
+body.light-theme .readonly-value,
+body.light-theme .profile-info h3 {
+  color: #0f172a;
+}
+body.light-theme .pref-text p,
+body.light-theme .security-desc,
+body.light-theme .member-since {
+  color: #64748b;
+}
+
+/* Light theme for Search & Notification Dropdowns */
+body.light-theme .search-dropdown,
+body.light-theme .notifications-dropdown {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+body.light-theme .search-section,
+body.light-theme .notif-item,
+body.light-theme .dropdown-header {
+  border-color: #e2e8f0;
+}
+body.light-theme .dropdown-header {
+  background: #f8fafc;
+}
+body.light-theme .dropdown-header h4 {
+  color: #0f172a;
+}
+body.light-theme .search-item:hover,
+body.light-theme .notif-item:hover,
+body.light-theme .dropdown-footer:hover {
+  background: #f1f5f9;
+}
+body.light-theme .search-section-title {
+  color: #64748b;
+}
+body.light-theme .item-name,
+body.light-theme .notif-title {
+  color: #0f172a;
+}
+body.light-theme .item-type,
+body.light-theme .notif-time,
+body.light-theme .search-empty,
+body.light-theme .empty-notif {
+  color: #475569;
+}
+body.light-theme .dropdown-footer {
+  border-top-color: #e2e8f0;
+  background: #f8fafc;
+  color: #8b5cf6;
+}
+
+/* Light theme for Activity Page */
+body.light-theme .activity-page h2,
+body.light-theme .activity-page h3,
+body.light-theme .activity-page strong {
+  color: #0f172a;
+}
+body.light-theme .timeline-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+body.light-theme .timeline-card:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+body.light-theme .dot-success,
+body.light-theme .badge-success { background: #d1fae5; color: #065f46; border-color: #10b981; }
+body.light-theme .dot-danger,
+body.light-theme .badge-danger { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+body.light-theme .dot-info,
+body.light-theme .badge-info { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+body.light-theme .dot-neutral,
+body.light-theme .badge-neutral { background: #f3f4f6; color: #374151; border-color: #6b7280; }
+body.light-theme .time-label,
+body.light-theme .detail-text {
+  color: #64748b;
+}

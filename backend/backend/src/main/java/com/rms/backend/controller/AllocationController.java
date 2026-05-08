@@ -25,13 +25,13 @@ public class AllocationController {
 
     @PostMapping("/{resourceId}")
     public ApiResponse<String> allocate(@PathVariable int resourceId,
-                                        @RequestParam String username) {
+            @RequestParam String username) {
 
         allocationService.allocateResource(resourceId, username);
 
         return new ApiResponse<>(true, "Resource allocated successfully", null);
     }
-    
+
     @PutMapping("/return/{resourceId}")
     public ApiResponse<String> returnResource(@PathVariable int resourceId) {
 
@@ -39,15 +39,21 @@ public class AllocationController {
 
         return new ApiResponse<>(true, "Resource returned successfully", null);
     }
-    
+
     @GetMapping
     public ApiResponse<List<Allocation>> getAll() {
         return new ApiResponse<>(true, "Allocations fetched",
                 allocationService.getAllAllocations());
     }
-    
+
     @DeleteMapping("/{id}")
     public void release(@PathVariable int id) {
         allocationService.release(id);
+    }
+
+    @GetMapping("/my/{username:.+}")
+    public ApiResponse<List<Allocation>> getMyAllocations(@PathVariable String username) {
+        return new ApiResponse<>(true, "My allocations fetched",
+                allocationService.getActiveAllocationsForUser(username));
     }
 }

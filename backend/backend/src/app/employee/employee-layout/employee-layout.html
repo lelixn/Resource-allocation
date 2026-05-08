@@ -1,0 +1,55 @@
+<div class="employee-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>RMS</span>
+      </div>
+    </div>
+
+    <nav>
+      <a routerLink="/employee/dashboard" routerLinkActive="active" class="nav-item">Dashboard</a>
+      <a routerLink="/employee/requests" routerLinkActive="active" class="nav-item">Requests</a>
+      <a routerLink="/employee/my-resources" routerLinkActive="active" class="nav-item">My Resources</a>
+      <a routerLink="/employee/profile" routerLinkActive="active" class="nav-item">Profile</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <!-- LEFT -->
+      <div class="topbar-left">
+        <div class="search-wrapper">
+          <input class="search-box" placeholder="Search resources..." />
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="topbar-right">
+        <button class="icon-btn" routerLink="/employee/profile" title="Settings">⚙️</button>
+
+        <div class="profile-dropdown" routerLink="/employee/profile" style="cursor: pointer;" title="View Profile">
+          <div class="avatar">
+            <img *ngIf="avatarUrl" [src]="avatarUrl" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+            <span *ngIf="!avatarUrl">{{username.charAt(0).toUpperCase()}}</span>
+          </div>
+          <span>{{username}}</span>
+        </div>
+
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

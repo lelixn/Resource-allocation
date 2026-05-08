@@ -23,11 +23,14 @@ public class RequestDao {
 
     public List<Request> getAll() {
         return jdbcTemplate.query(
-            "SELECT * FROM requests",
+            "SELECT req.*, res.name AS resource_name, res.type AS resource_type " +
+            "FROM requests req LEFT JOIN resources res ON req.resource_id = res.id",
             (rs, rowNum) -> {
                 Request r = new Request();
                 r.setId(rs.getInt("id"));
                 r.setResourceId(rs.getInt("resource_id"));
+                r.setResourceName(rs.getString("resource_name"));
+                r.setResourceType(rs.getString("resource_type"));
                 r.setUsername(rs.getString("username"));
                 r.setStatus(rs.getString("status"));
                 return r;

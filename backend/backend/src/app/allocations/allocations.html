@@ -1,0 +1,49 @@
+<div class="allocations-page">
+  <h2>Resource Allocations</h2>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="allocations.length === 0" class="empty-state">
+    <div class="empty-icon">📦</div>
+
+    <h3>No Allocations Yet</h3>
+
+    <p>No resources have been allocated yet. Start by assigning resources to employees.</p>
+
+    <button routerLink="/admin/resources" class="btn-primary">Allocate Resource</button>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">Loading allocations...</div>
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- TABLE -->
+  <table *ngIf="allocations.length > 0" class="allocation-table">
+    <thead>
+      <tr>
+        <th>Resource ID</th>
+        <th>User</th>
+        <th>Allocated At</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let a of allocations">
+        <td>#{{ a.resourceId }}</td>
+        <td>{{ a.username }}</td>
+        <td>{{ formatDate(a.allocatedDate) }}</td>
+        <td>
+          <span class="status-badge" [ngClass]="a.status?.toLowerCase() || 'active'">{{ a.status || 'ACTIVE' }}</span>
+        </td>
+        <td>
+          <button *ngIf="a.status !== 'COMPLETED'" class="btn-danger" (click)="release(a.id)">Release</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,68 @@
+<div class="users-dashboard fade-in">
+  <div class="page-header">
+    <div class="header-content">
+      <h2>User Management</h2>
+      <p>Manage system users and their active resource allocations.</p>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>User Profile</th>
+          <th>System Role</th>
+          <th>Allocated Resources</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users" class="table-row">
+          <td>
+            <div class="user-info">
+              <div class="avatar">{{ u.username ? u.username.charAt(0).toUpperCase() : 'U' }}</div>
+              <div class="user-details">
+                <span class="user-name">{{ u.username }}</span>
+                <span class="user-meta">Member ID: {{ u.id }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="{'badge-admin': u.role === 'ADMIN', 'badge-employee': u.role === 'EMPLOYEE'}">
+              {{ u.role }}
+            </span>
+          </td>
+          
+          <td class="allocations-cell">
+            <div class="allocation-badges" *ngIf="u.allocations && u.allocations.length > 0">
+              <span class="resource-badge" *ngFor="let alloc of u.allocations.slice(0, 3)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                Resource #{{alloc.resourceId}}
+              </span>
+              <span class="resource-count" *ngIf="u.allocations.length > 3">+{{ u.allocations.length - 3 }} more</span>
+            </div>
+            <div *ngIf="!u.allocations || u.allocations.length === 0" class="no-resources">
+              No active resources
+            </div>
+          </td>
+
+          <td>
+            <span class="badge badge-success">
+              <span class="dot"></span> {{ u.status }}
+            </span>
+          </td>
+          <td class="actions text-right">
+            <button class="btn-icon btn-outline" (click)="changeRole(u)" title="Switch Role">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M4 20h5v-5"></path><path d="M9 4l-5 5"></path><path d="M19 20l-5-5"></path></svg>
+              <span>Change Role</span>
+            </button>
+            <button class="btn-icon btn-danger" (click)="deleteUser(u.id)" title="Delete User">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

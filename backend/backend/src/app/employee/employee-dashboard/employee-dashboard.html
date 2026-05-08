@@ -1,0 +1,146 @@
+<div class="employee-dashboard fade-in">
+  <!-- HERO -->
+  <div class="dashboard-hero">
+    <div class="hero-content">
+      <h2>Welcome back, {{ username }} 👋</h2>
+      <p>Here's an overview of your resource utilization and requests.</p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon res-icon">💻</div>
+      <div class="stat-data">
+        <h3>{{ resourceCount }}</h3>
+        <p>Active Resources</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pen-icon">⏳</div>
+      <div class="stat-data">
+        <h3>{{ pendingCount }}</h3>
+        <p>Pending Requests</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon app-icon">✅</div>
+      <div class="stat-data">
+        <h3>{{ approvedCount }}</h3>
+        <p>Approved Requests</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- CHART -->
+  <div class="chart-card">
+    <h3>Request Status</h3>
+
+    <div class="chart-row">
+      <span>Pending</span>
+
+      <div class="progress">
+        <div
+          class="fill pending"
+          [style.width.%]="(pendingCount / (pendingCount + approvedCount || 1)) * 100"
+        ></div>
+      </div>
+
+      <span>{{ pendingCount }}</span>
+    </div>
+
+    <div class="chart-row">
+      <span>Approved</span>
+
+      <div class="progress">
+        <div
+          class="fill approved"
+          [style.width.%]="(approvedCount / (pendingCount + approvedCount || 1)) * 100"
+        ></div>
+      </div>
+
+      <span>{{ approvedCount }}</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT GRID -->
+  <div class="dashboard-main-grid">
+    
+    <div class="side-panel">
+      <h3>Today</h3>
+
+      <p class="date">{{ today | date: 'fullDate' }}</p>
+
+      <div class="clock">{{ time }}</div>
+    </div>
+
+    <!-- MY RESOURCES -->
+    <div class="content-panel">
+      <div class="panel-header">
+        <h3>My Resources</h3>
+        <button class="btn-ghost" routerLink="/employee/my-resources">View All</button>
+      </div>
+
+      <div class="panel-body">
+        <div *ngIf="myResources.length === 0" class="empty-state">
+          <div class="empty-icon">📂</div>
+          <p>No resources assigned to you yet.</p>
+        </div>
+
+        <div class="list-container" *ngIf="myResources.length > 0">
+          <div *ngFor="let r of myResources" class="list-item">
+            <div class="item-left">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <strong>{{ r.name }}</strong>
+                <span>{{ r.type }}</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="badge badge-success">Allocated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY REQUESTS -->
+    <div class="content-panel" style="grid-column: span 2;">
+      <div class="panel-header">
+        <h3>Recent Requests</h3>
+        <button class="btn-ghost" routerLink="/employee/requests">View All</button>
+      </div>
+
+      <div class="panel-body">
+        <div *ngIf="myRequests.length === 0" class="empty-state">
+          <div class="empty-icon">📨</div>
+          <p>You haven't made any requests recently.</p>
+        </div>
+
+        <div class="list-container" *ngIf="myRequests.length > 0">
+          <div *ngFor="let r of myRequests.slice(0, 5)" class="list-item">
+            <div class="item-left">
+              <div class="item-icon">📩</div>
+              <div class="item-details">
+                <strong>Resource #{{ r.resourceId }}</strong>
+                <span>Request ID: {{ r.id }}</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="badge" 
+                    [ngClass]="{
+                      'badge-warning': r.status === 'PENDING',
+                      'badge-success': r.status === 'APPROVED',
+                      'badge-danger': r.status === 'REJECTED'
+                    }">
+                {{ r.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

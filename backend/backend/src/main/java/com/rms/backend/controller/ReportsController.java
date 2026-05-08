@@ -27,13 +27,13 @@ public class ReportsController {
         "SELECT COUNT(*) FROM resources",Integer.class);
 
         Integer allocated=jdbcTemplate.queryForObject(
-        "SELECT COUNT(*) FROM resources WHERE status='ALLOCATED'",Integer.class);
+        "SELECT COUNT(*) FROM allocations WHERE status='ACTIVE'",Integer.class);
 
         Integer available=jdbcTemplate.queryForObject(
         "SELECT COUNT(*) FROM resources WHERE status='AVAILABLE'",Integer.class);
 
         Integer requests=jdbcTemplate.queryForObject(
-        "SELECT COUNT(*) FROM resource_requests WHERE status='PENDING'",Integer.class);
+        "SELECT COUNT(*) FROM requests WHERE status='PENDING'",Integer.class);
 
         data.put("totalResources",totalResources);
         data.put("allocated",allocated);

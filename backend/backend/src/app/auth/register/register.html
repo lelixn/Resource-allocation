@@ -1,0 +1,49 @@
+<div class="login-wrapper">
+  <!-- LEFT SIDE (FORM) -->
+  <div class="login-left">
+    <div class="login-card">
+      <h2>Create Account</h2>
+
+      <form (ngSubmit)="onRegister()">
+        <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+
+        <!-- <select class ="role-select" [(ngModel)]="role" name="role">
+          <option value="EMPLOYEE">Employee</option>
+          <option value="ADMIN">Admin</option>
+        </select> -->
+
+        <button class="btn-primary" type="submit">Register</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a routerLink="/login" class="auth-link">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE (Same Futuristic Panel) -->
+  <div class="login-right">
+    <img src="/gif1.gif" alt="" class="hero-bg" />
+
+    <div class="hero-glow"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="welcome-box">
+      <h1>Join the Future</h1>
+      <p>Create your RMS account and start managing resources intelligently.</p>
+    </div>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+  </div>
+</div>

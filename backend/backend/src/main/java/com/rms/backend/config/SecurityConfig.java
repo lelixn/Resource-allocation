@@ -26,8 +26,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
             	    .requestMatchers("/api/auth/**").permitAll()
+            	    .requestMatchers("/api/allocations/my/**").hasAnyRole("ADMIN", "EMPLOYEE")
             	    .requestMatchers("/api/admin/**").hasRole("ADMIN")
-            	    .requestMatchers("/api/manager/**").hasRole("MANAGER")
+            	    .requestMatchers("/api/manager/**").hasRole("ADMIN")
             	    .requestMatchers("/api/allocations/**").hasRole("ADMIN")
             	    .anyRequest().authenticated()
             	)

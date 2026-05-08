@@ -1,0 +1,30 @@
+<div class="page">
+
+  <h2>My Resources</h2>
+
+  <div *ngIf="resources.length === 0" class="empty">
+    <h3>No Resources Assigned</h3>
+    <p>You don’t have any resources yet.</p>
+  </div>
+
+  <table *ngIf="resources.length > 0" class="table">
+
+    <thead>
+      <tr>
+        <th>Resource</th>
+        <th>Type</th>
+        <th>Allocated At</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of resources">
+        <td>{{r.name}}</td>
+        <td>{{r.type}}</td>
+        <td>{{r.allocatedDate}}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

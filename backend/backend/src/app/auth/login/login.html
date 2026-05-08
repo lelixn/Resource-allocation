@@ -1,0 +1,43 @@
+<div class="login-wrapper">
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="login-card">
+      <h2>Sign in</h2>
+
+      <form (ngSubmit)="onLogin()">
+        <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+
+        <button (click)="onLogin()" class="btn-primary" type="submit">Login</button>
+
+        <p class="auth-switch">
+          Don’t have an account?
+          <span [routerLink]="'/register'" class="auth-link"> Register </span>
+        </p>
+      </form>
+
+      <p class="muted">RMS • Secure Access</p>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-right">
+    <div class="visual-container">
+      <!-- <img src="/gameplaydaily.gif" alt="" class="hero-gif" /> -->
+
+      <div class="welcome-box">
+        <h1>Smart Resource Management</h1>
+        <p>Manage assets, allocate resources and streamline operations with precision.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+

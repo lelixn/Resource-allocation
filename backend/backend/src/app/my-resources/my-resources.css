@@ -1,0 +1,31 @@
+.page {
+  padding: 30px;
+  color: #fff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.table th {
+  text-align: left;
+  color: #aaa;
+  padding: 12px;
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.table tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.empty {
+  text-align: center;
+  margin-top: 80px;
+  color: #888;
+}

@@ -1,0 +1,32 @@
+<div class="resources-page fade-in">
+  <div class="page-header">
+    <h2>My Allocated Resources</h2>
+    <p>View the equipment and software currently assigned to your account.</p>
+  </div>
+
+  <div *ngIf="resources.length === 0" class="empty-state">
+    <div class="empty-icon">📂</div>
+    <p>You have no allocated resources at the moment.</p>
+  </div>
+
+  <div class="resource-grid" *ngIf="resources.length > 0">
+    <div class="resource-card" *ngFor="let r of resources">
+      
+      <div class="card-header">
+        <div class="icon-box">💻</div>
+        <span class="badge badge-success">Allocated</span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ r.name }}</h3>
+        <p class="resource-type">{{ r.type }}</p>
+      </div>
+
+      <div class="card-footer">
+        <span class="date-label">Assigned:</span>
+        <span class="date-value">{{ r.allocatedDate | date:'mediumDate' }}</span>
+      </div>
+
+    </div>
+  </div>
+</div>
