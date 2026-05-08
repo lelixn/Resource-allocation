@@ -1,70 +1,108 @@
-# Resource Management System (RMS)
+# 🛠️ Resource Management System (RMS)
 
-A full-stack application for managing resources, allocations, and requests.
+[![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=json-web-tokens&logoColor=white)](https://jwt.io/)
 
-## Project Structure
+A comprehensive, full-stack enterprise solution designed to streamline the management, allocation, and tracking of organization resources. From hardware assets to digital licenses, RMS provides a centralized platform for both administrators and employees to manage the resource lifecycle efficiently.
 
-- `frontend/`: Angular-based frontend application.
-- `backend/backend/`: Spring Boot-based backend application.
-- `database/`: Contains the SQL schema for the project.
+---
 
-## Prerequisites
+## ✨ UI Showcase
 
-- **Java 17+**
-- **Node.js 18+**
-- **Angular CLI** (`npm install -g @angular/cli`)
-- **MySQL Database**
-- **Maven** (optional, uses `./mvnw` wrapper)
+<img width="1571" height="769" alt="image" src="https://github.com/user-attachments/assets/823ce8a1-7e36-4bcc-bba1-50a07b04ca13" />
 
-## Setup Instructions
+*Modern, responsive dashboard featuring real-time analytics and intuitive resource tracking.*
 
-### 1. Database Setup
+---
 
-1. Create a MySQL database named `rms_db`.
-2. Run the script located at `database/schema.sql` to initialize the tables.
-3. Update `backend/backend/src/main/resources/application.properties` with your MySQL credentials:
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/rms_db
-   spring.datasource.username=YOUR_USERNAME
-   spring.datasource.password=YOUR_PASSWORD
-   ```
+## 🚀 Key Features
 
-### 2. Backend Setup
+### 🔐 Advanced Authentication
+- **Secure Access**: JWT-based stateless authentication with Spring Security.
+- **Social Login**: Seamless Google OAuth2 integration for quick onboarding.
+- **RBAC**: Robust Role-Based Access Control (Admin vs. Employee permissions).
 
-1. Navigate to the backend directory:
-   ```bash
-   cd backend/backend
-   ```
-2. Run the application:
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-   The backend will start on `http://localhost:8080`.
+### 📦 Resource Lifecycle Management
+- **Inventory Control**: Full CRUD operations for hardware and software resources.
+- **Dynamic Allocation**: Automated request and approval workflow with status tracking.
+- **My Resources**: Personalized dashboard for employees to view their currently allocated assets.
 
-### 3. Frontend Setup
+### 📊 Insightful Analytics
+- **Admin Dashboard**: Visual insights using **Chart.js**, showing resource distribution and request trends.
+- **Activity Logging**: Detailed audit trails capturing every system event for compliance and transparency.
+- **Reporting**: Exportable summaries of resource usage and allocation history.
 
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   ng serve
-   ```
-   The frontend will be available at `http://localhost:4200`.
+### 📧 Smart Notifications
+- **Automated Alerts**: Email notifications for request submission, approvals, and rejections via Spring Mail.
 
-## Features
+---
 
-- User Authentication & Authorization (Admin, Manager, Employee)
-- Resource Allocation & Tracking
-- Activity Logging
-- Dashboard Analytics
-- Request Management System
+## 💻 Tech Stack
 
-## License
+| Component | Technology |
+| :--- | :--- |
+| **Frontend** | Angular 20+, Angular Material, Chart.js, RxJS |
+| **Backend** | Spring Boot 3.5+, Spring JDBC, Spring Security |
+| **Database** | MySQL 8.0 |
+| **Security** | JSON Web Tokens (JWT), Google Identity Services |
+| **Mailing** | Spring Boot Started Mail (SMTP) |
 
-MIT
+---
+
+## 🏗️ Project Structure
+
+```text
+resource-management-system/
+├── frontend/                # Angular application
+│   ├── src/app/             # Components, Services, Models
+│   └── src/assets/          # Static assets & Styles
+├── backend/                 # Spring Boot application
+│   └── src/main/java/       # Controllers, DAOs, Services
+├── database/                # SQL scripts & DB configuration
+└── docs/                    # API documentation and guides
+```
+
+---
+
+## 🛠️ Getting Started
+
+### Prerequisites
+- **Node.js**: v18+ 
+- **Java**: 17+
+- **MySQL**: 8.0+
+- **Maven**: 3.8+
+
+### 1. Backend Setup
+```bash
+cd backend/backend
+# Update application.properties with your DB credentials
+./mvnw spring-boot:run
+```
+
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm start
+```
+The application will be available at `http://localhost:4200`.
+
+---
+
+## 🤝 Contributing
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+<p align="center">Made with ❤️ for efficient resource management</p>
